@@ -1,0 +1,30 @@
+import { createProjectSchema, updateProjectSchema, } from "../validators/project.validator.js";
+import { projectService } from "../services/project.service.js";
+export const getProjects = async (req, res) => {
+    const projects = await projectService.getAll();
+    res.json(projects);
+};
+export const getProject = async (req, res) => {
+    const project = await projectService.getById(String(req.params.id));
+    res.json(project);
+};
+export const createProject = async (req, res) => {
+    const data = createProjectSchema.parse(req.body);
+    const project = await projectService.create(data);
+    res.status(201).json(project);
+};
+export const updateProject = async (req, res) => {
+    const data = updateProjectSchema.parse(req.body);
+    const project = await projectService.update(String(req.params.id), data);
+    res.json(project);
+};
+export const deleteProject = async (req, res) => {
+    await projectService.delete(String(req.params.id));
+    res.json({
+        message: "Project deleted",
+    });
+};
+export const addMember = async (req, res) => {
+    const project = await projectService.addMember(String(req.params.id), req.body.userId);
+    res.json(project);
+};

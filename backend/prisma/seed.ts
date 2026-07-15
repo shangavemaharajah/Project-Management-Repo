@@ -1,17 +1,13 @@
 import { PrismaClient, RoleName } from "@prisma/client";
 import bcrypt from "bcrypt";
 
-
 const prisma = new PrismaClient();
 
-
 async function main() {
-
-
   console.log("Starting database seed...");
 
 
-  // Create roles
+  // Create Roles
 
   const adminRole = await prisma.role.upsert({
     where: {
@@ -22,7 +18,6 @@ async function main() {
       name: RoleName.ADMIN,
     },
   });
-
 
 
   const managerRole = await prisma.role.upsert({
@@ -36,7 +31,6 @@ async function main() {
   });
 
 
-
   const memberRole = await prisma.role.upsert({
     where: {
       name: RoleName.TEAM_MEMBER,
@@ -48,32 +42,26 @@ async function main() {
   });
 
 
-
   console.log("Roles created");
 
 
+  // Password
 
-  // Hash password
-
-  const hashedPassword = await bcrypt.hash(
+  const password = await bcrypt.hash(
     "Admin@123",
     12
   );
 
 
+  // Admin User
 
-  // Create admin user
-
-
-  const adminUser = await prisma.user.upsert({
+  const admin = await prisma.user.upsert({
 
     where: {
       email: "admin@company.com",
     },
 
-
     update: {},
-
 
     create: {
 
@@ -81,7 +69,7 @@ async function main() {
 
       email: "admin@company.com",
 
-      password: hashedPassword,
+      password,
 
       roleId: adminRole.id,
 
@@ -91,11 +79,63 @@ async function main() {
 
 
 
-  console.log(
-    "Admin created:",
-    adminUser.email
-  );
+  // Project Manager
 
+  const manager = await prisma.user.upsert({
+
+    where: {
+      email: "manager@company.com",
+    },
+
+    update: {},
+
+    create: {
+
+      name: "Project Manager",
+
+      email: "manager@company.com",
+
+      password,
+
+      roleId: managerRole.id,
+
+    },
+
+  });
+
+
+
+  // Team Member
+
+  const member = await prisma.user.upsert({
+
+    where: {
+      email: "member@company.com",
+    },
+
+    update: {},
+
+    create: {
+
+      name: "Team Member",
+
+      email: "member@company.com",
+
+      password,
+
+      roleId: memberRole.id,
+
+    },
+
+  });
+
+
+
+  console.log("Users created:");
+
+  console.log(admin.email);
+  console.log(manager.email);
+  console.log(member.email);
 
 }
 
@@ -103,7 +143,14 @@ async function main() {
 
 main()
 
-.catch((error)=>{
+.then(() => {
+
+  console.log("Seed completed successfully");
+
+})
+
+
+.catch((error) => {
 
   console.error(error);
 
@@ -112,7 +159,7 @@ main()
 })
 
 
-.finally(async()=>{
+.finally(async () => {
 
   await prisma.$disconnect();
 

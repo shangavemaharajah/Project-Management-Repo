@@ -1,10 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
 
     "outDir": "./dist",
+    "rootDir": "./src",
 
     "strict": true,
     "skipLibCheck": true,
@@ -12,18 +13,10 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
 
-    "sourceMap": true,
-
-    "types": ["node"],
-
-    "resolveJsonModule": true,
-
-    "isolatedModules": true,
-
-    "verbatimModuleSyntax": false
+    "types": ["node"]
   },
+
   "include": [
-    "src",
-    "prisma.config.ts"
+    "src"
   ]
 }
