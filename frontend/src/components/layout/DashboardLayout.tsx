@@ -1,3 +1,5 @@
+// src/components/layout/DashboardLayout.tsx
+
 import { ReactNode } from "react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
@@ -10,13 +12,13 @@ export default function DashboardLayout({
   children,
 }: Props) {
   return (
-    <div className="flex">
+    <div className="flex min-h-screen">
       <Sidebar />
 
-      <div className="flex-1">
+      <div className="flex min-w-0 flex-1 flex-col">
         <Navbar />
 
-        <main className="p-6 bg-gray-100 min-h-screen">
+        <main className="min-h-screen flex-1 bg-gray-100 p-6">
           {children}
         </main>
       </div>
