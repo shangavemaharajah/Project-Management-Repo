@@ -1,5 +1,6 @@
 export type ProjectStatus =
   | "PLANNING"
+  | "IN_PROGRESS"
   | "ACTIVE"
   | "COMPLETED";
 

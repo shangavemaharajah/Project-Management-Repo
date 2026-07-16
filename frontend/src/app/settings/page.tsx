@@ -134,8 +134,8 @@ export default function SettingsPage() {
 
               <Switch
                 checked={emailNotifications}
-                onCheckedChange={
-                  setEmailNotifications
+                onCheckedChange={(checked) =>
+                  setEmailNotifications(!!checked)
                 }
               />
 
@@ -161,8 +161,8 @@ export default function SettingsPage() {
 
               <Switch
                 checked={taskNotifications}
-                onCheckedChange={
-                  setTaskNotifications
+                onCheckedChange={(checked) =>
+                  setTaskNotifications(!!checked)
                 }
               />
 
@@ -188,8 +188,8 @@ export default function SettingsPage() {
 
               <Switch
                 checked={projectNotifications}
-                onCheckedChange={
-                  setProjectNotifications
+                onCheckedChange={(checked) =>
+                  setProjectNotifications(!!checked)
                 }
               />
 
@@ -227,7 +227,7 @@ export default function SettingsPage() {
 
               <Select
                 value={theme}
-                onValueChange={setTheme}
+                onValueChange={(value) => setTheme(value ?? "system")}
               >
 
                 <SelectTrigger className="w-full max-w-sm">
@@ -264,7 +264,7 @@ export default function SettingsPage() {
 
               <Select
                 value={language}
-                onValueChange={setLanguage}
+                onValueChange={(value) => setLanguage(value ?? "en")}
               >
 
                 <SelectTrigger className="w-full max-w-sm">

@@ -137,39 +137,182 @@ export default function TasksPage() {
   }
 
   return (
-    <DashboardLayout>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Tasks</h1>
+  <DashboardLayout>
+    <div className="min-h-full bg-[#fafafa]">
+      <div className="mx-auto max-w-[1600px] px-6 py-8 lg:px-10">
 
-        <Button
-          onClick={() => {
-            setSelectedTask(null);
+        {/* Header */}
+        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
+              <span>Workspace</span>
+              <span>/</span>
+              <span className="text-foreground">Tasks</span>
+            </div>
 
-            setFormOpen(true);
-          }}
-        >
-          Create Task
-        </Button>
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground">
+              Tasks
+            </h1>
+
+            <p className="mt-1 text-sm text-muted-foreground">
+              Organize, assign, and track your team's work.
+            </p>
+          </div>
+
+          <Button
+            onClick={() => {
+              setSelectedTask(null);
+
+              setFormOpen(true);
+            }}
+            className="h-11 rounded-xl px-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <span className="mr-2 text-lg">+</span>
+            Create Task
+          </Button>
+        </div>
+
+        {/* Stats Cards */}
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+          {/* Total Tasks */}
+          <div className="rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  Total Tasks
+                </p>
+
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                  {tasks.length}
+                </h2>
+              </div>
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-black text-lg text-white">
+                #
+              </div>
+            </div>
+          </div>
+
+          {/* Todo */}
+          <div className="rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  To Do
+                </p>
+
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                  {
+                    tasks.filter(
+                      (task) => task.status === "TODO"
+                    ).length
+                  }
+                </h2>
+              </div>
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-lg">
+                ○
+              </div>
+            </div>
+          </div>
+
+          {/* In Progress */}
+          <div className="rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  In Progress
+                </p>
+
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                  {
+                    tasks.filter(
+                      (task) => task.status === "IN_PROGRESS"
+                    ).length
+                  }
+                </h2>
+              </div>
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-lg">
+                ↗
+              </div>
+            </div>
+          </div>
+
+          {/* Completed */}
+          <div className="rounded-2xl border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  Completed
+                </p>
+
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                  {
+                    tasks.filter(
+                      (task) => task.status === "COMPLETED"
+                    ).length
+                  }
+                </h2>
+              </div>
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-lg">
+                ✓
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Tasks Table */}
+        <div className="overflow-hidden rounded-2xl border bg-white shadow-sm">
+
+          {/* Table Header */}
+          <div className="flex flex-col gap-3 border-b px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg font-semibold">
+                All Tasks
+              </h2>
+
+              <p className="mt-1 text-sm text-muted-foreground">
+                View, manage, assign, and update task statuses.
+              </p>
+            </div>
+
+            <div className="rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              {tasks.length}{" "}
+              {tasks.length === 1 ? "task" : "tasks"}
+            </div>
+          </div>
+
+          {/* Table Content */}
+          <div className="p-2 sm:p-4">
+            <TasksTable
+              tasks={tasks}
+              onEdit={(task) => {
+                setSelectedTask(task);
+
+                setFormOpen(true);
+              }}
+              onDelete={(task) => {
+                setDeleteTask(task);
+
+                setDeleteOpen(true);
+              }}
+              onStatusChange={(task) => {
+                setStatusTask(task);
+
+                setStatusOpen(true);
+              }}
+            />
+          </div>
+
+        </div>
+
       </div>
 
-      <TasksTable
-        tasks={tasks}
-        onEdit={(task) => {
-          setSelectedTask(task);
-
-          setFormOpen(true);
-        }}
-        onDelete={(task) => {
-          setDeleteTask(task);
-
-          setDeleteOpen(true);
-        }}
-        onStatusChange={(task) => {
-          setStatusTask(task);
-
-          setStatusOpen(true);
-        }}
-      />
+      {/* Dialogs */}
 
       <TaskForm
         open={formOpen}
@@ -207,6 +350,8 @@ export default function TasksPage() {
         }}
         onSave={handleStatusUpdate}
       />
-    </DashboardLayout>
-  );
+
+    </div>
+  </DashboardLayout>
+);
 }
